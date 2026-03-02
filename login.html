@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook – Log In or Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary: #4f6ef7;
+            --primary-d: #3a55d4;
+            --accent: #7c3aed;
+            --green: #10b981;
+            --green-d: #059669;
+            --danger: #ef4444;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .25;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -120px;
+            left: -120px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            bottom: -80px;
+            right: -80px;
+        }
+
+        .blob-3 {
+            width: 280px;
+            height: 280px;
+            background: #06b6d4;
+            top: 40%;
+            left: 35%;
+        }
+
+        /* ── LAYOUT ── */
+        .page-wrap {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            gap: 72px;
+        }
+
+        /* ── BRAND SIDE ── */
+        .brand-side {
+            max-width: 400px;
+            color: #fff;
+        }
+
+        .logo-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .logo-icon {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 8px 32px rgba(79, 110, 247, .5);
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #a5b4fc, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-heading {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .brand-heading span {
+            color: #a5b4fc;
+        }
+
+        .brand-sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, .65);
+            line-height: 1.65;
+            margin-bottom: 36px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: .92rem;
+            color: rgba(255, 255, 255, .8);
+            margin-bottom: 14px;
+        }
+
+        .feat-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            flex-shrink: 0;
+        }
+
+        /* ── CARD ── */
+        .glass-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, .07);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 24px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+            animation: slideUp .5s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .card-sub {
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .5);
+            margin-bottom: 28px;
+        }
+
+        .field-label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .6);
+            margin-bottom: 6px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .glass-input {
+            width: 100%;
+            background: rgba(255, 255, 255, .1);
+            border: 1.5px solid rgba(255, 255, 255, .15);
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            color: #fff;
+            outline: none;
+            transition: border-color .2s, background .2s, box-shadow .2s;
+        }
+
+        .glass-input::placeholder {
+            color: rgba(255, 255, 255, .35);
+        }
+
+        .glass-input:focus {
+            border-color: var(--primary);
+            background: rgba(79, 110, 247, .12);
+            box-shadow: 0 0 0 3px rgba(79, 110, 247, .25);
+        }
+
+        .pw-wrap {
+            position: relative;
+        }
+
+        .pw-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, .4);
+            cursor: pointer;
+            font-size: .95rem;
+            transition: color .15s;
+        }
+
+        .pw-toggle:hover {
+            color: #fff;
+        }
+
+        .btn-signin {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            letter-spacing: .03em;
+            box-shadow: 0 8px 24px rgba(79, 110, 247, .4);
+            transition: opacity .2s, transform .15s, box-shadow .2s;
+        }
+
+        .btn-signin:hover {
+            opacity: .9;
+            box-shadow: 0 12px 32px rgba(79, 110, 247, .5);
+        }
+
+        .btn-signin:active {
+            transform: scale(.98);
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, .3);
+            font-size: .8rem;
+            margin: 4px 0;
+        }
+
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 13px;
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, .2);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, .85);
+            cursor: pointer;
+            transition: background .2s, border-color .2s;
+        }
+
+        .btn-signup:hover {
+            background: rgba(255, 255, 255, .08);
+            border-color: rgba(255, 255, 255, .35);
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: .82rem;
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color .15s;
+        }
+
+        .forgot-link:hover {
+            color: #fff;
+        }
+
+        .terms-text {
+            font-size: .74rem;
+            color: rgba(255, 255, 255, .3);
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .terms-text a {
+            color: rgba(165, 180, 252, .6);
+            text-decoration: none;
+        }
+
+        .terms-text a:hover {
+            color: #a5b4fc;
+        }
+
+        /* ── FOOTER ── */
+        .site-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            font-size: .75rem;
+            color: rgba(255, 255, 255, .25);
+        }
+
+        .site-footer a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .15s;
+        }
+
+        .site-footer a:hover {
+            color: rgba(255, 255, 255, .6);
+        }
+
+        @media (max-width: 820px) {
+            .page-wrap {
+                flex-direction: column;
+                gap: 32px;
+                padding: 40px 16px 32px;
+            }
+
+            .brand-side {
+                text-align: center;
+            }
+
+            .logo-mark {
+                justify-content: center;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .brand-heading {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- MAIN -->
+    <main class="page-wrap">
+
+        <!-- Brand -->
+        <div class="brand-side">
+            <div class="logo-mark">
+                <div class="logo-icon">f</div>
+                <span class="logo-text">facebook</span>
+            </div>
+            <h1 class="brand-heading">Connect with<br><span>people</span> you love.</h1>
+            <p class="brand-sub">Share moments, discover stories, and stay connected with friends and family across the
+                globe.</p>
+            <ul class="feature-list">
+                <li>
+                    <span class="feat-icon" style="background:rgba(79,110,247,.25);color:#a5b4fc">
+                        <i class="fa-solid fa-user-group"></i>
+                    </span>
+                    Friends & community groups
+                </li>
+                <li>
+                    <span class="feat-icon" style="background:rgba(16,185,129,.2);color:#6ee7b7">
+                        <i class="fa-solid fa-image"></i>
+                    </span>
+                    Share photos, videos & stories
+                </li>
+                <li>
+                    <span class="feat-icon" style="background:rgba(124,58,237,.25);color:#c4b5fd">
+                        <i class="fa-brands fa-facebook-messenger"></i>
+                    </span>
+                    Instant messaging & calls
+                </li>
+                <li>
+                    <span class="feat-icon" style="background:rgba(6,182,212,.2);color:#67e8f9">
+                        <i class="fa-solid fa-globe"></i>
+                    </span>
+                    Explore events near you
+                </li>
+            </ul>
+        </div>
+
+        <!-- Login Card -->
+        <div class="glass-card">
+            <h2 class="card-title">Welcome back</h2>
+            <p class="card-sub">Log in to your account to continue</p>
+
+            <form id="loginForm" novalidate>
+                <div class="mb-3">
+                    <div class="field-label">Email or Phone</div>
+                    <input id="emailInput" type="text" class="glass-input" placeholder="you@example.com" />
+                </div>
+
+                <div class="mb-1">
+                    <div class="field-label">Password</div>
+                    <div class="pw-wrap">
+                        <input id="passInput" type="password" class="glass-input" placeholder="••••••••" />
+                        <span class="pw-toggle" onclick="togglePw()"><i class="fa-regular fa-eye"
+                                id="eyeIcon"></i></span>
+                    </div>
+                </div>
+
+                <a href="#" class="forgot-link">Forgot your password?</a>
+
+                <button type="submit" class="btn-signin mb-3">Sign In</button>
+
+                <div class="or-divider mb-3">or</div>
+
+                <button type="button" class="btn-signup mb-2">Create New Account</button>
+
+                <p class="terms-text">
+                    By signing in you agree to our <a href="#">Terms</a>, <a href="#">Privacy Policy</a> and <a
+                        href="#">Cookies Policy</a>.
+                </p>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <a href="#">English</a><a href="#">اردو</a><a href="#">हिन्दी</a><a href="#">Français</a><a href="#">Español</a>
+        <span>|</span>
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Advertising</a>
+        <a href="#">Cookies</a><a href="#">About</a><a href="#">Help</a>
+        <span style="width:100%;text-align:center;margin-top:4px;">Meta © 2025</span>
+    </footer>
+
+    <script>
+        function togglePw() {
+            const i = document.getElementById('passInput');
+            const e = document.getElementById('eyeIcon');
+            i.type = i.type === 'password' ? 'text' : 'password';
+            e.classList.toggle('fa-eye'); e.classList.toggle('fa-eye-slash');
+        }
+        document.getElementById('loginForm').addEventListener('submit', ev => {
+            ev.preventDefault();
+            const em = document.getElementById('emailInput').value.trim();
+            const pw = document.getElementById('passInput').value.trim();
+            if (!em || !pw) { alert('Please fill in all fields.'); return; }
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

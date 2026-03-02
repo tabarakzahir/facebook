@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook – Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary: #4f6ef7;
+            --primary-d: #3a55d4;
+            --accent: #7c3aed;
+            --green: #10b981;
+            --bg: #0d0d1a;
+            --surface: #13132a;
+            --surface-2: #1a1a35;
+            --border: rgba(255, 255, 255, .08);
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --nav-h: 62px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding-top: var(--nav-h);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d2d5e;
+            border-radius: 4px;
+        }
+
+        /* ═══════ NAVBAR ═══════ */
+        .fb-nav {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 999;
+            height: var(--nav-h);
+            background: rgba(13, 13, 26, .85);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            gap: 12px;
+        }
+
+        /* Logo */
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .nav-logo-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(79, 110, 247, .4);
+        }
+
+        .nav-logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #a5b4fc, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Search */
+        .nav-search {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .nav-search input {
+            width: 210px;
+            padding: 9px 16px 9px 38px;
+            background: var(--surface-2);
+            border: 1.5px solid var(--border);
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .85rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .nav-search input::placeholder {
+            color: var(--muted);
+        }
+
+        .nav-search input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 110, 247, .2);
+        }
+
+        .nav-search i {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        /* Centre tabs */
+        .nav-tabs-custom {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .nav-tab {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 14px;
+            width: 100px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: background .15s, color .15s;
+        }
+
+        .nav-tab:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: 6px;
+            right: 14px;
+            background: var(--accent);
+            color: #fff;
+            font-size: .6rem;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 1px 5px;
+            line-height: 1.4;
+        }
+
+        /* Right actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .nav-pill {
+            border: none;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: .95rem;
+            position: relative;
+            transition: background .15s;
+        }
+
+        .nav-pill:hover {
+            background: var(--surface);
+        }
+
+        .nav-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+        }
+
+        /* ═══════ GRID ═══════ */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 270px 1fr 270px;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 24px 12px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* ═══════ LEFT SIDEBAR ═══════ */
+        .l-sidebar {
+            position: sticky;
+            top: calc(var(--nav-h) + 12px);
+        }
+
+        .me-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            transition: background .15s;
+        }
+
+        .me-link:hover {
+            background: var(--surface-2);
+        }
+
+        .me-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .me-name {
+            font-size: .92rem;
+            font-weight: 600;
+        }
+
+        .s-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: .88rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 3px;
+            transition: background .15s;
+        }
+
+        .s-link:hover {
+            background: var(--surface-2);
+        }
+
+        .s-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .88rem;
+            flex-shrink: 0;
+        }
+
+        .divider-line {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 10px 0;
+        }
+
+        .sec-label {
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            padding: 4px 10px;
+            margin-bottom: 4px;
+        }
+
+        /* ═══════ FEED ═══════ */
+        .feed {
+            max-width: 590px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Stories */
+        .stories-row {
+            display: flex;
+            gap: 10px;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+        }
+
+        .stories-row::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .stories-row::-webkit-scrollbar-thumb {
+            background: #2d2d5e;
+            border-radius: 4px;
+        }
+
+        .story-card {
+            flex-shrink: 0;
+            width: 108px;
+            height: 182px;
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+        }
+
+        .story-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, .75));
+        }
+
+        .story-ring {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2.5px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .story-label {
+            position: absolute;
+            bottom: 10px;
+            left: 8px;
+            right: 8px;
+            font-size: .75rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .add-story {
+            background: var(--surface-2);
+            border: 1px dashed rgba(79, 110, 247, .4);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 14px;
+        }
+
+        .add-story-top {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .add-story p {
+            font-size: .74rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin: 4px 0 0;
+            text-align: center;
+            padding: 0 6px;
+        }
+
+        /* Composer */
+        .composer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .composer-top {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .composer-fake-input {
+            flex: 1;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 11px 18px;
+            font-size: .9rem;
+            color: var(--muted);
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color .2s;
+            user-select: none;
+        }
+
+        .composer-fake-input:hover {
+            border-color: var(--primary);
+        }
+
+        .composer-actions {
+            display: flex;
+            gap: 4px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .compose-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            padding: 8px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .compose-btn:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        /* Post card */
+        .post-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            animation: slideIn .4s ease both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px 0;
+        }
+
+        .post-ava {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .post-author {
+            font-size: .9rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .post-time {
+            font-size: .75rem;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .post-more {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 1rem;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background .15s;
+        }
+
+        .post-more:hover {
+            background: var(--surface-2);
+        }
+
+        .post-body {
+            padding: 12px 16px 14px;
+            font-size: .88rem;
+            line-height: 1.65;
+            color: rgba(226, 232, 240, .85);
+        }
+
+        .post-img {
+            width: 100%;
+            object-fit: cover;
+            max-height: 360px;
+            display: block;
+        }
+
+        .post-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px;
+        }
+
+        .post-2col img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            color: var(--muted);
+            font-size: .8rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reaction-row {
+            display: flex;
+            gap: 2px;
+            align-items: center;
+        }
+
+        .react-count {
+            margin-left: 6px;
+            cursor: pointer;
+        }
+
+        .react-count:hover {
+            text-decoration: underline;
+        }
+
+        .post-actions {
+            display: flex;
+            padding: 4px 10px;
+            gap: 2px;
+        }
+
+        .action-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            border-radius: 12px;
+            padding: 8px 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: background .15s, color .15s;
+        }
+
+        .action-btn:hover {
+            background: var(--surface-2);
+            color: var(--text);
+        }
+
+        .action-btn.liked {
+            color: var(--primary);
+        }
+
+        .comment-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px 14px;
+        }
+
+        .comment-input {
+            flex: 1;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: .83rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .comment-input:focus {
+            border-color: var(--primary);
+        }
+
+        .comment-input::placeholder {
+            color: var(--muted);
+        }
+
+        /* ═══════ RIGHT SIDEBAR ═══════ */
+        .r-sidebar {
+            position: sticky;
+            top: calc(var(--nav-h) + 12px);
+        }
+
+        .r-section-title {
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--muted);
+            padding: 4px 4px 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background .15s;
+            margin-bottom: 2px;
+        }
+
+        .contact-row:hover {
+            background: var(--surface-2);
+        }
+
+        .c-ava-wrap {
+            position: relative;
+        }
+
+        .c-ava {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .c-dot {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            background: var(--green);
+            border-radius: 50%;
+            border: 2px solid var(--bg);
+        }
+
+        .c-name {
+            font-size: .85rem;
+            font-weight: 500;
+        }
+
+        .sponsored-box {
+            margin-top: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+        }
+
+        .ad-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            border-radius: 10px;
+            padding: 4px;
+            transition: background .15s;
+        }
+
+        .ad-row:hover {
+            background: var(--surface-2);
+        }
+
+        .ad-thumb {
+            width: 90px;
+            height: 70px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .ad-title {
+            font-size: .83rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .ad-desc {
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .ad-meta {
+            font-size: .72rem;
+            color: var(--muted);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .ad-tag {
+            font-size: .68rem;
+            background: var(--surface-2);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+
+        .footer-micro {
+            margin-top: 18px;
+            font-size: .7rem;
+            color: var(--muted);
+            line-height: 1.9;
+            padding: 0 4px;
+        }
+
+        .footer-micro a {
+            color: inherit;
+            transition: color .15s;
+        }
+
+        .footer-micro a:hover {
+            color: var(--text);
+        }
+
+        /* Responsive */
+        @media (max-width: 1080px) {
+            .r-sidebar {
+                display: none;
+            }
+
+            .main-grid {
+                grid-template-columns: 240px 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .l-sidebar {
+                display: none;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .nav-tabs-custom {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════ NAVBAR ═══════ -->
+    <nav class="fb-nav">
+        <!-- Logo -->
+        <a href="#" class="nav-logo">
+            <div class="nav-logo-box">f</div>
+            <span class="nav-logo-text">facebook</span>
+        </a>
+
+        <!-- Search -->
+        <div class="nav-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search Facebook" />
+        </div>
+
+        <!-- Centre tabs -->
+        <div class="nav-tabs-custom">
+            <button class="nav-tab active" title="Home"><i class="fa-solid fa-house"></i></button>
+            <button class="nav-tab" title="Friends"><i class="fa-solid fa-user-group"></i></button>
+            <button class="nav-tab" title="Watch"><i class="fa-solid fa-film"></i>
+                <span class="nav-badge">2</span>
+            </button>
+            <button class="nav-tab" title="Marketplace"><i class="fa-solid fa-store"></i></button>
+            <button class="nav-tab" title="Gaming"><i class="fa-solid fa-gamepad"></i></button>
+        </div>
+
+        <!-- Right -->
+        <div class="nav-actions ms-auto">
+            <button class="nav-pill" title="Menu"><i class="fa-solid fa-grip"></i></button>
+            <button class="nav-pill position-relative" title="Messenger">
+                <i class="fa-brands fa-facebook-messenger"></i>
+                <span class="nav-badge">4</span>
+            </button>
+            <button class="nav-pill position-relative" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="nav-badge">6</span>
+            </button>
+            <img src="https://i.pravatar.cc/40?img=12" alt="Profile" class="nav-avatar" />
+        </div>
+    </nav>
+
+    <!-- ═══════ GRID ═══════ -->
+    <div class="main-grid">
+
+        <!-- ── LEFT SIDEBAR ── -->
+        <aside class="l-sidebar">
+            <div class="me-link">
+                <img src="https://i.pravatar.cc/38?img=12" alt="me" class="me-avatar" />
+                <span class="me-name">Ali Hassan</span>
+            </div>
+
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(79,110,247,.2);color:#a5b4fc"><i
+                        class="fa-solid fa-user-group"></i></span>
+                Friends
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(124,58,237,.2);color:#c4b5fd"><i
+                        class="fa-solid fa-clock-rotate-left"></i></span>
+                Memories
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(245,158,11,.2);color:#fcd34d"><i
+                        class="fa-solid fa-bookmark"></i></span>
+                Saved
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(16,185,129,.2);color:#6ee7b7"><i
+                        class="fa-solid fa-users"></i></span>
+                Groups
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(239,68,68,.2);color:#fca5a5"><i
+                        class="fa-solid fa-film"></i></span>
+                Watch
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(6,182,212,.2);color:#67e8f9"><i
+                        class="fa-solid fa-store"></i></span>
+                Marketplace
+            </a>
+
+            <hr class="divider-line" />
+            <div class="sec-label">Shortcuts</div>
+
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(249,115,22,.2);color:#fdba74"><i
+                        class="fa-solid fa-gamepad"></i></span>
+                Gaming
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(79,110,247,.15);color:#a5b4fc"><i
+                        class="fa-solid fa-calendar-days"></i></span>
+                Events
+            </a>
+            <a href="#" class="s-link">
+                <span class="s-icon" style="background:rgba(236,72,153,.2);color:#f9a8d4"><i
+                        class="fa-solid fa-heart"></i></span>
+                Dating
+            </a>
+        </aside>
+
+        <!-- ── FEED ── -->
+        <main class="feed">
+
+            <!-- Stories -->
+            <div class="stories-row">
+                <div class="story-card add-story">
+                    <div class="add-story-top"><i class="fa-solid fa-circle-plus"></i></div>
+                    <p>Create Story</p>
+                </div>
+                <div class="story-card">
+                    <img class="story-bg" src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=200&q=70"
+                        alt="story" />
+                    <div class="story-fade"></div>
+                    <img class="story-ring" src="https://i.pravatar.cc/38?img=5" alt="Sara" />
+                    <div class="story-label">Sara Malik</div>
+                </div>
+                <div class="story-card">
+                    <img class="story-bg" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=200&q=70"
+                        alt="story" />
+                    <div class="story-fade"></div>
+                    <img class="story-ring" src="https://i.pravatar.cc/38?img=8" alt="Hamza" />
+                    <div class="story-label">Hamza Khan</div>
+                </div>
+                <div class="story-card">
+                    <img class="story-bg" src="https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=200&q=70"
+                        alt="story" />
+                    <div class="story-fade"></div>
+                    <img class="story-ring" src="https://i.pravatar.cc/38?img=20" alt="Ayesha" />
+                    <div class="story-label">Ayesha Ahmed</div>
+                </div>
+                <div class="story-card">
+                    <img class="story-bg" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=200&q=70"
+                        alt="story" />
+                    <div class="story-fade"></div>
+                    <img class="story-ring" src="https://i.pravatar.cc/38?img=32" alt="Omar" />
+                    <div class="story-label">Omar Qureshi</div>
+                </div>
+            </div>
+
+            <!-- Composer -->
+            <div class="composer">
+                <div class="composer-top">
+                    <img src="https://i.pravatar.cc/42?img=12" alt="you"
+                        style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--primary);" />
+                    <div class="composer-fake-input">What's on your mind, Ali?</div>
+                </div>
+                <div class="composer-actions">
+                    <button class="compose-btn"><i class="fa-solid fa-video" style="color:#ef4444"></i> Live</button>
+                    <button class="compose-btn"><i class="fa-regular fa-image" style="color:var(--green)"></i>
+                        Photo</button>
+                    <button class="compose-btn"><i class="fa-regular fa-face-smile" style="color:#f59e0b"></i>
+                        Feeling</button>
+                </div>
+            </div>
+
+            <!-- ── POST 1 ── -->
+            <article class="post-card">
+                <div class="post-head">
+                    <img class="post-ava" src="https://i.pravatar.cc/42?img=5" alt="Sophie" />
+                    <div>
+                        <div class="post-author">Sara Malik</div>
+                        <div class="post-time"><i class="fa-solid fa-earth-americas"></i> 2 hours ago</div>
+                    </div>
+                    <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+                <div class="post-body">
+                    Just got back from the most breathtaking hike! 🏔️ Nature never fails to remind me how small we are
+                    — and how beautiful our world truly is. Every step was absolutely worth it. 💚✨
+                </div>
+                <img class="post-img"
+                    src="https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=590&h=350&fit=crop&q=80"
+                    alt="Hike" />
+                <div class="post-stats">
+                    <span class="reaction-row">
+                        <span>❤️</span><span>😍</span><span>👍</span>
+                        <span class="react-count">Zainab, Usman and 248 others</span>
+                    </span>
+                    <span>64 comments · 18 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn liked" onclick="toggleLike(this)"><i class="fa-solid fa-thumbs-up"></i>
+                        Like</button>
+                    <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                </div>
+                <div class="comment-row">
+                    <img src="https://i.pravatar.cc/34?img=12" alt="you"
+                        style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary);flex-shrink:0;" />
+                    <input class="comment-input" type="text" placeholder="Write a comment…" />
+                </div>
+            </article>
+
+            <!-- ── POST 2 ── (text only) -->
+            <article class="post-card">
+                <div class="post-head">
+                    <img class="post-ava" src="https://i.pravatar.cc/42?img=8" alt="James" />
+                    <div>
+                        <div class="post-author">Hamza Khan</div>
+                        <div class="post-time"><i class="fa-solid fa-user-group"></i> Tech Enthusiasts · 5 hrs ago</div>
+                    </div>
+                    <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+                <div class="post-body">
+                    🚀 Quantum breakthrough alert! Scientists just announced processing speeds <strong>1,000×
+                        faster</strong> than current chips. The next decade is going to be absolutely wild — AI,
+                    medicine, cryptography, all of it. What do you think this changes first? 💻⚡
+                </div>
+                <div class="post-stats">
+                    <span class="reaction-row"><span>👍</span><span>😮</span><span>🎉</span><span
+                            class="react-count">127 reactions</span></span>
+                    <span>89 comments · 42 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i>
+                        Like</button>
+                    <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                </div>
+                <div class="comment-row">
+                    <img src="https://i.pravatar.cc/34?img=12" alt="you"
+                        style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--primary);flex-shrink:0;" />
+                    <input class="comment-input" type="text" placeholder="Write a comment…" />
+                </div>
+            </article>
+
+            <!-- ── POST 3 ── (photo grid) -->
+            <article class="post-card">
+                <div class="post-head">
+                    <img class="post-ava" src="https://i.pravatar.cc/42?img=20" alt="Mia" />
+                    <div>
+                        <div class="post-author">Ayesha Ahmed</div>
+                        <div class="post-time"><i class="fa-solid fa-earth-americas"></i> Yesterday · 6:30 PM</div>
+                    </div>
+                    <button class="post-more"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+                <div class="post-body">Coffee shop hopping around the city ☕🌆 — Good coffee, great vibes, zero regrets!
+                </div>
+                <div class="post-2col">
+                    <img src="https://images.unsplash.com/photo-1490682143684-14369e18dce8?w=295&h=200&fit=crop&q=75"
+                        alt="p1" />
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=295&h=200&fit=crop&q=75"
+                        alt="p2" />
+                </div>
+                <div class="post-stats">
+                    <span class="reaction-row"><span>❤️</span><span>😍</span><span class="react-count">312
+                            reactions</span></span>
+                    <span>45 comments · 10 shares</span>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn" onclick="toggleLike(this)"><i class="fa-regular fa-thumbs-up"></i>
+                        Like</button>
+                    <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment</button>
+                    <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- ── RIGHT SIDEBAR ── -->
+        <aside class="r-sidebar">
+            <div class="r-section-title">Contacts</div>
+
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=15" alt="Emma" /><span
+                        class="c-dot"></span></div>
+                <span class="c-name">Fatima Noor</span>
+            </div>
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=22" alt="Liam" /><span
+                        class="c-dot"></span></div>
+                <span class="c-name">Bilal Raza</span>
+            </div>
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=30" alt="Ava" /><span
+                        class="c-dot"></span></div>
+                <span class="c-name">Zara Siddiqui</span>
+            </div>
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=45" alt="Noah" /><span
+                        class="c-dot"></span></div>
+                <span class="c-name">Usman Ali</span>
+            </div>
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=56" alt="Isabella" /></div>
+                <span class="c-name">Hina Baig</span>
+            </div>
+            <div class="contact-row">
+                <div class="c-ava-wrap"><img class="c-ava" src="https://i.pravatar.cc/34?img=60" alt="Ethan" /><span
+                        class="c-dot"></span></div>
+                <span class="c-name">Kamran Shah</span>
+            </div>
+
+            <!-- Sponsored -->
+            <div class="sponsored-box">
+                <div class="r-section-title" style="margin-bottom:10px;">Sponsored</div>
+                <div class="ad-row">
+                    <img class="ad-thumb"
+                        src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=90&h=70&fit=crop&q=70"
+                        alt="ad" />
+                    <div>
+                        <div class="ad-title">Premium Coffee Blends</div>
+                        <div class="ad-desc">Artisan single-origin beans, delivered to your door.</div>
+                        <div class="ad-meta"><i class="fa-solid fa-earth-americas"></i> coffeehouse.com <span
+                                class="ad-tag">Sponsored</span></div>
+                    </div>
+                </div>
+                <div class="ad-row" style="margin-bottom:0;">
+                    <img class="ad-thumb"
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=90&h=70&fit=crop&q=70"
+                        alt="ad" />
+                    <div>
+                        <div class="ad-title">Timeless Watches</div>
+                        <div class="ad-desc">Luxury timepieces for people who value every second.</div>
+                        <div class="ad-meta"><i class="fa-solid fa-earth-americas"></i> luxewatch.com <span
+                                class="ad-tag">Sponsored</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Micro footer -->
+            <div class="footer-micro">
+                <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Advertising</a> ·
+                <a href="#">Cookies</a> · <a href="#">About</a> · <a href="#">Help</a><br />
+                Meta © 2025
+            </div>
+        </aside>
+
+    </div><!-- /grid -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleLike(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            icon.classList.toggle('fa-solid');
+            icon.classList.toggle('fa-regular');
+        }
+    </script>
+</body>
+
+</html>
